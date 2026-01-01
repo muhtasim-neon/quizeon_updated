@@ -1,0 +1,7 @@
+{
+  "name": "Quizeon Master 5.0",
+  "description": "The ultimate AI-powered Japanese learning platform with Real-time Voice Sensei, Adaptive Stories, and Kanji Mnemonics.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
