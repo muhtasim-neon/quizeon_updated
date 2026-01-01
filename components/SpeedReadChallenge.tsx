@@ -2,11 +2,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { generateReadingPassage } from '../services/geminiService';
 
+// Added onXP to SpeedReadChallengeProps to fix TypeScript error in App.tsx
 interface SpeedReadChallengeProps {
   onClose: () => void;
+  onXP: (x: number) => void;
 }
 
-const SpeedReadChallenge: React.FC<SpeedReadChallengeProps> = ({ onClose }) => {
+const SpeedReadChallenge: React.FC<SpeedReadChallengeProps> = ({ onClose, onXP }) => {
   const [stage, setStage] = useState<'intro' | 'reading' | 'quiz' | 'results'>('intro');
   const [loading, setLoading] = useState(false);
   const [passage, setPassage] = useState<any>(null);
@@ -42,6 +44,8 @@ const SpeedReadChallenge: React.FC<SpeedReadChallengeProps> = ({ onClose }) => {
       setCurrentIdx(i => i + 1);
     } else {
       setStage('results');
+      // Committing XP based on speed and completion
+      onXP(wpm + (passage.questions.length * 100));
     }
   };
 

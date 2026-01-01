@@ -2,11 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import { VOCAB_DATA } from '../constants';
 
+// Added onXP to SoundDetectiveProps to fix TypeScript error in App.tsx
 interface SoundDetectiveProps {
   onClose: () => void;
+  onXP: (x: number) => void;
 }
 
-const SoundDetective: React.FC<SoundDetectiveProps> = ({ onClose }) => {
+const SoundDetective: React.FC<SoundDetectiveProps> = ({ onClose, onXP }) => {
   const [target, setTarget] = useState<any>(null);
   const [options, setOptions] = useState<any[]>([]);
   const [score, setScore] = useState(0);
@@ -39,6 +41,7 @@ const SoundDetective: React.FC<SoundDetectiveProps> = ({ onClose }) => {
     setFeedback(isCorrect);
     if (isCorrect) {
       setScore(s => s + 50);
+      onXP(50); // commit points
       new Audio('https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3').play().catch(()=>{});
     } else {
       setLives(l => l - 1);

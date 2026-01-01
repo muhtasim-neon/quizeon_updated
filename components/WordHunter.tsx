@@ -2,11 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import { HIRAGANA_BASIC, VOCAB_DATA } from '../constants';
 
+// Added onXP to WordHunterProps to fix TypeScript error in App.tsx
 interface WordHunterProps {
   onClose: () => void;
+  onXP: (x: number) => void;
 }
 
-const WordHunter: React.FC<WordHunterProps> = ({ onClose }) => {
+const WordHunter: React.FC<WordHunterProps> = ({ onClose, onXP }) => {
   const [grid, setGrid] = useState<string[][]>([]);
   const [targetWord, setTargetWord] = useState({ ja: 'わたし', en: 'I / Me' });
   const [selected, setSelected] = useState<{r: number, c: number}[]>([]);
@@ -52,6 +54,7 @@ const WordHunter: React.FC<WordHunterProps> = ({ onClose }) => {
       setSelected(newSelected);
       if (currentStr === targetWord.ja) {
         setScore(s => s + 100);
+        onXP(100); // Call onXP for total update
         new Audio('https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3').play().catch(()=>{});
         setTimeout(generateGrid, 500);
       }

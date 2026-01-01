@@ -1,5 +1,44 @@
 
-export type AppView = 'dashboard' | 'learning' | 'practice' | 'mistakes' | 'documents' | 'progress' | 'sensei' | 'reading' | 'writing' | 'vocab-quiz' | 'kanji-quiz' | 'scramble-game' | 'word-hunter' | 'sound-detective' | 'kana-game' | 'flashcard-game' | 'particle-ninja' | 'conjugation-dojo' | 'conversation-simulator' | 'audio-memory-match' | 'kanji-stroke-pro' | 'kanji-puzzle' | 'kanji-detective' | 'quiz-league' | 'speed-read';
+export type AppView = 
+  | 'dashboard' 
+  | 'learning' 
+  | 'practice' 
+  | 'mistakes' 
+  | 'documents' 
+  | 'progress' 
+  | 'sensei' 
+  | 'reading' 
+  | 'writing' 
+  | 'vocab-quiz' 
+  | 'kanji-quiz' 
+  | 'scramble-game' 
+  | 'word-hunter' 
+  | 'sound-detective'
+  | 'kana-game'
+  | 'flashcard-game'
+  | 'commute-challenge'
+  | 'conversation-simulator'
+  | 'audio-memory-match'
+  | 'kanji-stroke-pro'
+  | 'kanji-puzzle'
+  | 'kanji-detective'
+  | 'quiz-league'
+  | 'speed-read'
+  | 'particle-ninja'
+  | 'conjugation-dojo'
+  | 'song-lyrics'
+  | 'memory-palace'
+  | 'pattern-recognition'
+  | 'synonym-game'
+  | 'antonym-game';
+
+export type MasteryLevel = '白' | '青' | '赤' | '金' | '黒';
+
+export interface QuizConfig {
+  type: 'vocab' | 'kanji';
+  vocabSource?: 'minna' | 'category';
+  lesson?: string;
+}
 
 export interface VocabItem {
   ja: string;
@@ -8,6 +47,8 @@ export interface VocabItem {
   bn: string;
   lesson?: number;
   category?: string;
+  imageUrl?: string;
+  source?: string;
 }
 
 export interface KanjiItem {
@@ -50,24 +91,4 @@ export interface Story {
     options: string[];
     answer: string;
   }>;
-}
-
-export interface DialogueTurn {
-  speaker: string;
-  text: string;
-  romaji: string;
-  translationEn: string;
-  translationBn: string;
-  options?: Array<{
-    text: string;
-    romaji: string;
-    translationEn: string;
-    nextId: number;
-  }>;
-}
-
-export interface QuizConfig {
-  type: 'vocab' | 'kanji';
-  vocabSource?: 'minna' | 'category';
-  lesson?: string;
 }

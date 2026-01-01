@@ -1,8 +1,10 @@
 
 import React, { useState, useEffect } from 'react';
 
+// Added onXP to KanjiPuzzleProps to fix TypeScript error in App.tsx
 interface KanjiPuzzleProps {
   onClose: () => void;
+  onXP: (x: number) => void;
 }
 
 const PUZZLES = [
@@ -14,7 +16,7 @@ const PUZZLES = [
   { kanji: '好', components: ['女', '子'], meaning: 'Like', bn: 'পছন্দ' }
 ];
 
-const KanjiPuzzle: React.FC<KanjiPuzzleProps> = ({ onClose }) => {
+const KanjiPuzzle: React.FC<KanjiPuzzleProps> = ({ onClose, onXP }) => {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selected, setSelected] = useState<string[]>([]);
   const [score, setScore] = useState(0);
@@ -39,6 +41,7 @@ const KanjiPuzzle: React.FC<KanjiPuzzleProps> = ({ onClose }) => {
     setFeedback(isCorrect);
     if (isCorrect) {
       setScore(s => s + 500);
+      onXP(500); // commit points
       new Audio('https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3').play().catch(()=>{});
     } else {
       new Audio('https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3').play().catch(()=>{});

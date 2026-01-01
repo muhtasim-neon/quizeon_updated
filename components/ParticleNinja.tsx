@@ -1,11 +1,13 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 
+// Added onXP to ParticleNinjaProps to fix TypeScript error in App.tsx
 interface ParticleNinjaProps {
   onClose: () => void;
+  onXP: (x: number) => void;
 }
 
-const ParticleNinja: React.FC<ParticleNinjaProps> = ({ onClose }) => {
+const ParticleNinja: React.FC<ParticleNinjaProps> = ({ onClose, onXP }) => {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(3);
@@ -34,6 +36,7 @@ const ParticleNinja: React.FC<ParticleNinjaProps> = ({ onClose }) => {
     const isCorrect = opt === current.p;
     if (isCorrect) {
       setScore(s => s + 100);
+      onXP(100); // commit points
       setFeedback({ isCorrect: true, msg: "SHINOBI PRECISION! (+100 XP)" });
       new Audio('https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3').play().catch(()=>{});
     } else {

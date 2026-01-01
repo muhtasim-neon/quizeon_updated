@@ -25,6 +25,8 @@ const PracticeArena: React.FC<PracticeArenaProps> = ({ setView, setQuizConfig, o
 
   const games = [
     { id: 'scramble-game', icon: 'fa-puzzle-piece', title: 'Sentence Builder', desc: 'Construct grammar correctly.', color: 'blue', bn: 'বাক্য গঠনকারী' },
+    { id: 'synonym-game', icon: 'fa-equals', title: 'Synonym Pulse', desc: 'Identify lexical affinities.', color: 'blue', bn: 'সমার্থক শব্দ খেলা' },
+    { id: 'antonym-game', icon: 'fa-bolt', title: 'Antonym Binary', desc: 'Master opposites in speed.', color: 'rose', bn: 'বিপরীত শব্দ খেলা' },
     { id: 'word-hunter', icon: 'fa-magnifying-glass', title: 'Word Hunter', desc: 'Find hidden vocab in grid.', color: 'emerald', bn: 'শব্দ শিকারী' },
     { id: 'sound-detective', icon: 'fa-ear-listen', title: 'Sound Detective', desc: 'Listen and identify vocab.', color: 'rose', bn: 'শব্দ শনাক্তকরণ' },
     { id: 'conversation-simulator', icon: 'fa-comments', title: 'Chat Master', desc: 'Roleplay real scenarios.', color: 'amber', bn: 'কথোপকথন সিমুলেটর' },
@@ -120,7 +122,7 @@ const PracticeArena: React.FC<PracticeArenaProps> = ({ setView, setQuizConfig, o
               <h3 className="text-3xl font-black">Story Weaver</h3>
             </div>
             <p className="text-slate-400 font-medium leading-relaxed mb-10 h-16">Gemini weaves adaptive N5 stories using your current weaknesses. (গল্প বোনা)</p>
-            <button onClick={() => setView('reading')} className="w-full py-6 bg-indigo-600 hover:bg-indigo-500 text-white font-black rounded-[2rem] transition-all shadow-2xl shadow-indigo-600/30 uppercase tracking-widest text-sm relative z-10">
+            <button onClick={() => setView('reading')} className="w-full py-6 bg-indigo-600 hover:bg-indigo-500 text-white font-black rounded-[2rem] transition-all shadow-2xl shadow-indigo-600/40 uppercase tracking-widest text-sm relative z-10">
               READ STORY <i className="fas fa-pen-nib ml-2"></i>
             </button>
           </div>

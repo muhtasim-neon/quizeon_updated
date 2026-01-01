@@ -3,11 +3,13 @@ import React, { useRef, useState, useEffect } from 'react';
 import { KANJI_DATA } from '../constants';
 import { evaluateHandwriting } from '../services/geminiService';
 
+// Added onXP to KanjiStrokeProProps to fix TypeScript error in App.tsx
 interface KanjiStrokeProProps {
   onClose: () => void;
+  onXP: (x: number) => void;
 }
 
-const KanjiStrokePro: React.FC<KanjiStrokeProProps> = ({ onClose }) => {
+const KanjiStrokePro: React.FC<KanjiStrokeProProps> = ({ onClose, onXP }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -67,6 +69,7 @@ const KanjiStrokePro: React.FC<KanjiStrokeProProps> = ({ onClose }) => {
       setFeedback(result);
       if (result && result.score > 7) {
         setScore(s => s + 200);
+        onXP(200); // Commit points
         new Audio('https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3').play().catch(()=>{});
       }
     }

@@ -3,11 +3,13 @@ import React, { useState, useEffect } from 'react';
 import { KANJI_DATA } from '../constants';
 import { generateKanjiParagraph } from '../services/geminiService';
 
+// Added onXP to KanjiDetectiveProps to fix TypeScript error in App.tsx
 interface KanjiDetectiveProps {
   onClose: () => void;
+  onXP: (x: number) => void;
 }
 
-const KanjiDetective: React.FC<KanjiDetectiveProps> = ({ onClose }) => {
+const KanjiDetective: React.FC<KanjiDetectiveProps> = ({ onClose, onXP }) => {
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [target, setTarget] = useState(KANJI_DATA[0]);
@@ -35,6 +37,7 @@ const KanjiDetective: React.FC<KanjiDetectiveProps> = ({ onClose }) => {
     if (char === target.kanji && !found) {
       setFound(true);
       setScore(s => s + 300);
+      onXP(300); // Commit points
       new Audio('https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3').play().catch(()=>{});
     }
   };
@@ -68,7 +71,6 @@ const KanjiDetective: React.FC<KanjiDetectiveProps> = ({ onClose }) => {
            <p className="text-slate-500 uppercase font-black tracking-[0.5em] text-sm italic">Spot the Hidden Kanji:</p>
            <h3 className="text-[9rem] font-black jp-font text-white drop-shadow-[0_0_40px_rgba(255,255,255,0.1)] leading-none">{target.kanji}</h3>
            <div className="inline-block px-8 py-3 rounded-full bg-emerald-600/10 border border-emerald-500/20 text-emerald-500 font-black uppercase tracking-widest text-lg">
-             {/* Fix: Property 'en' does not exist on type 'KanjiItem'. Accessing 'bn' (Bangla) as per interface definition. */}
              Meaning: {target.bn}
            </div>
         </div>

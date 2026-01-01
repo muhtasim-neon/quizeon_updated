@@ -2,11 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import { generateLeagueChallenge } from '../services/geminiService';
 
+// Added onXP to QuizLeagueProps to fix TypeScript error in App.tsx
 interface QuizLeagueProps {
   onClose: () => void;
+  onXP: (x: number) => void;
 }
 
-const QuizLeague: React.FC<QuizLeagueProps> = ({ onClose }) => {
+const QuizLeague: React.FC<QuizLeagueProps> = ({ onClose, onXP }) => {
   const [stage, setStage] = useState<'intro' | 'loading' | 'quiz' | 'results'>('intro');
   const [challenge, setChallenge] = useState<any>(null);
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -45,7 +47,9 @@ const QuizLeague: React.FC<QuizLeagueProps> = ({ onClose }) => {
       if (answers[i] === q.answer || optToValue(answers[i]) === q.answer) correct++;
     });
     const finalScore = correct * 1000 - (timer * 5); // Time penalty
-    setScore(Math.max(finalScore, 0));
+    const committedXP = Math.max(finalScore, 0);
+    setScore(committedXP);
+    onXP(committedXP); // Commit points to global total
     setStage('results');
   };
 

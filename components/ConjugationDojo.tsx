@@ -1,11 +1,13 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 
+// Added onXP to ConjugationDojoProps to fix TypeScript error in App.tsx
 interface ConjugationDojoProps {
   onClose: () => void;
+  onXP: (x: number) => void;
 }
 
-const ConjugationDojo: React.FC<ConjugationDojoProps> = ({ onClose }) => {
+const ConjugationDojo: React.FC<ConjugationDojoProps> = ({ onClose, onXP }) => {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(3);
@@ -39,6 +41,7 @@ const ConjugationDojo: React.FC<ConjugationDojoProps> = ({ onClose }) => {
     const isCorrect = opt === current.ans;
     if (isCorrect) {
       setScore(s => s + 150);
+      onXP(150); // commit points
       setFeedback({ isCorrect: true, msg: "PERFECT FORM! (+150 XP)" });
       new Audio('https://assets.mixkit.co/sfx/preview/kit-correct-answer-tone-2870.mp3').play().catch(()=>{});
     } else {

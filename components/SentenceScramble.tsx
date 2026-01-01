@@ -2,11 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import { generateScramble } from '../services/geminiService';
 
+// Added onXP to SentenceScrambleProps to fix TypeScript error in App.tsx
 interface SentenceScrambleProps {
   onClose: () => void;
+  onXP: (x: number) => void;
 }
 
-const SentenceScramble: React.FC<SentenceScrambleProps> = ({ onClose }) => {
+const SentenceScramble: React.FC<SentenceScrambleProps> = ({ onClose, onXP }) => {
   const [game, setGame] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [userOrder, setUserOrder] = useState<string[]>([]);
@@ -38,6 +40,7 @@ const SentenceScramble: React.FC<SentenceScrambleProps> = ({ onClose }) => {
     setFeedback(isCorrect);
     if (isCorrect) {
       setScore(s => s + 50);
+      onXP(50); // Call onXP for global total update
       new Audio('https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3').play().catch(()=>{});
     } else {
       new Audio('https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3').play().catch(()=>{});

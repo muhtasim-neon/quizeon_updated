@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useCallback } from 'react';
 
 interface QuizOverlayProps {
@@ -14,13 +15,11 @@ const QuizOverlay: React.FC<QuizOverlayProps> = ({ type, pool, onClose, onMistak
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(3);
   const [feedback, setFeedback] = useState<{ isCorrect: boolean, msg: string } | null>(null);
-  // Fix: Added selectedItem state to track user choice for highlighting and fix line 129 reference error
   const [selectedItem, setSelectedItem] = useState<any>(null);
 
   const generateQuestion = useCallback(() => {
-    if (lives <= 0) return;
+    if (lives <= 0 || currentPool.length === 0) return;
     
-    // If pool exhausted, reshuffle
     let targetPool = currentPool;
     let idx = currentIdx;
     if (idx >= currentPool.length) {
@@ -38,7 +37,6 @@ const QuizOverlay: React.FC<QuizOverlayProps> = ({ type, pool, onClose, onMistak
     
     setOptions([...distractors, correct].sort(() => Math.random() - 0.5));
     setFeedback(null);
-    // Fix: Reset selected item on new question
     setSelectedItem(null);
   }, [currentIdx, currentPool, lives, pool]);
 
@@ -47,20 +45,19 @@ const QuizOverlay: React.FC<QuizOverlayProps> = ({ type, pool, onClose, onMistak
   }, [generateQuestion]);
 
   const handleAnswer = (selected: any) => {
-    if (feedback) return;
+    if (feedback || !currentPool[currentIdx]) return;
     
-    // Fix: Set selected item to visualize choice
     setSelectedItem(selected);
     const correct = currentPool[currentIdx];
     const isCorrect = selected === correct;
     
     if (isCorrect) {
       setScore(s => s + 10);
-      setFeedback({ isCorrect: true, msg: "SEIKAI! Perfect." });
+      setFeedback({ isCorrect: true, msg: "SEIKAI! Precision Logic Applied." });
       new Audio('https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3').play().catch(()=>{});
     } else {
       setLives(l => l - 1);
-      setFeedback({ isCorrect: false, msg: `ZANNEN. Answer was: ${type === 'vocab' ? correct.en : correct.romaji}` });
+      setFeedback({ isCorrect: false, msg: `ZANNEN. Yield was: ${type === 'vocab' ? correct.en : correct.romaji}` });
       onMistake(correct);
       new Audio('https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3').play().catch(()=>{});
     }
@@ -76,26 +73,26 @@ const QuizOverlay: React.FC<QuizOverlayProps> = ({ type, pool, onClose, onMistak
 
   return (
     <div className="fixed inset-0 z-[1002] bg-[#0b0e14]/98 flex items-center justify-center p-4">
-      <div className="w-full max-w-4xl glass-panel rounded-[3rem] p-10 md:p-16 relative border-white/5 animate-slide-up">
-        <button onClick={onClose} className="absolute top-8 right-8 text-slate-500 hover:text-white transition-transform hover:rotate-90">
-          <i className="fas fa-times text-2xl"></i>
+      <div className="w-full max-w-4xl glass-panel rounded-[4rem] p-12 md:p-20 relative border-white/10 animate-slide-up shadow-2xl">
+        <button onClick={onClose} className="absolute top-12 right-12 text-slate-500 hover:text-rose-500 transition-all text-2xl">
+          <i className="fas fa-times"></i>
         </button>
 
-        <div className="flex justify-between items-center mb-16">
-          <div className="text-left">
-            <span className="text-blue-500 text-[10px] font-black tracking-[0.4em] uppercase">Hyper Mode</span>
-            <h2 className="text-4xl font-black mt-1 text-white">{type === 'vocab' ? 'Vocab Blitz' : 'Kanji Quest'}</h2>
+        <div className="flex flex-col md:flex-row justify-between items-center mb-16 gap-8">
+          <div className="text-center md:text-left">
+            <span className="text-blue-500 text-[10px] font-black tracking-[0.5em] uppercase">Arcade Mode active</span>
+            <h2 className="text-5xl font-black mt-1 text-white tracking-tighter uppercase">{type === 'vocab' ? 'Vocab Blitz' : 'Kanji Quest'}</h2>
           </div>
-          <div className="flex gap-10">
+          <div className="flex gap-12">
             <div className="text-center">
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Session XP</p>
-              <p className="text-4xl font-black font-mono text-blue-500">{score}</p>
+              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">XP Earned</p>
+              <p className="text-5xl font-black font-mono text-blue-500 leading-none">{score}</p>
             </div>
             <div className="text-center">
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Health</p>
-              <div className="text-3xl flex gap-1.5">
+              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3">Vitality</p>
+              <div className="text-3xl flex gap-2">
                 {[...Array(3)].map((_, i) => (
-                  <i key={i} className={`fas fa-heart ${i < lives ? 'text-rose-500' : 'text-slate-800'}`}></i>
+                  <i key={i} className={`fas fa-heart transition-all duration-700 ${i < lives ? 'text-rose-600 drop-shadow-[0_0_10px_rgba(225,29,72,0.4)]' : 'text-slate-800'}`}></i>
                 ))}
               </div>
             </div>
@@ -103,21 +100,26 @@ const QuizOverlay: React.FC<QuizOverlayProps> = ({ type, pool, onClose, onMistak
         </div>
 
         {lives <= 0 ? (
-          <div className="text-center py-16 animate-slide-up">
-            <div className="w-24 h-24 bg-rose-600 rounded-3xl flex items-center justify-center mx-auto mb-8 text-white shadow-xl shadow-rose-600/30">
-               <i className="fas fa-skull-crossbones text-4xl"></i>
+          <div className="text-center py-20 animate-slide-up space-y-10">
+            <div className="w-32 h-32 bg-rose-600/10 rounded-[3rem] border-4 border-rose-600/30 flex items-center justify-center mx-auto text-rose-600 shadow-2xl shadow-rose-600/10">
+               <i className="fas fa-skull-crossbones text-6xl"></i>
             </div>
-            <h3 className="text-5xl font-black mb-4">DEFEATED</h3>
-            <p className="text-slate-400 mb-10 text-lg">Your mistakes have been logged. Review them to recover.</p>
-            <button onClick={onClose} className="px-14 py-5 bg-white text-slate-900 font-black rounded-2xl hover:scale-105 transition-transform">DASHBOARD</button>
+            <div className="space-y-4">
+              <h3 className="text-7xl font-black tracking-tighter uppercase text-white">Defeat</h3>
+              <p className="text-slate-500 text-xl font-medium max-w-lg mx-auto leading-relaxed italic">"The path to mastery is built on failure. Your mistakes have been logged for remediation."</p>
+            </div>
+            <button onClick={onClose} className="px-20 py-7 bg-white text-slate-900 font-black rounded-3xl hover:scale-105 active:scale-95 transition-all uppercase tracking-widest text-sm shadow-2xl">Return to Command Deck</button>
           </div>
         ) : (
-          <div className="space-y-12">
-            <div className="text-center py-10">
-              <h3 className="text-8xl md:text-9xl font-black jp-font mb-6 text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.15)]">
-                {type === 'vocab' ? item?.ja : item?.kanji}
-              </h3>
-              <p className="text-slate-500 uppercase font-black tracking-[0.3em] text-xs">IDENTIFY THE TRANSLATION</p>
+          <div className="space-y-16">
+            <div className="text-center">
+              <div className="relative inline-block">
+                <div className="absolute inset-0 bg-white/5 blur-[50px] rounded-full animate-pulse" />
+                <h3 className="text-9xl md:text-[11rem] font-black jp-font text-white drop-shadow-[0_0_40px_rgba(255,255,255,0.1)] leading-none relative z-10 transition-all duration-500">
+                  {type === 'vocab' ? item?.ja : item?.kanji}
+                </h3>
+              </div>
+              <p className="text-slate-500 uppercase font-black tracking-[0.6em] text-[10px] mt-12 opacity-50 italic">Identification target</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -127,14 +129,14 @@ const QuizOverlay: React.FC<QuizOverlayProps> = ({ type, pool, onClose, onMistak
                   disabled={!!feedback}
                   onClick={() => handleAnswer(opt)}
                   className={`
-                    p-8 rounded-3xl border-2 text-2xl font-black transition-all
+                    p-10 rounded-[3rem] border-4 text-3xl font-black transition-all relative overflow-hidden group active:scale-95
                     ${feedback 
                       ? opt === currentPool[currentIdx] 
-                        ? 'border-emerald-500 bg-emerald-500/10 text-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.2)]' 
+                        ? 'border-emerald-500 bg-emerald-500/10 text-emerald-500 shadow-2xl' 
                         : feedback.isCorrect === false && opt === selectedItem 
-                          ? 'border-rose-500 bg-rose-500/10 text-rose-500 shadow-[0_0_20px_rgba(244,63,94,0.2)]'
-                          : 'border-white/5 opacity-30 grayscale'
-                      : 'border-white/5 bg-white/[0.03] hover:border-blue-500/40 hover:bg-white/[0.06] hover:scale-[1.02]'}
+                          ? 'border-rose-600 bg-rose-600/10 text-rose-600'
+                          : 'border-white/5 opacity-20 grayscale blur-[1px]'
+                      : 'border-white/5 bg-white/[0.03] hover:border-blue-500/40 hover:bg-white/[0.06] text-slate-400 hover:text-white'}
                   `}
                 >
                   {type === 'vocab' ? opt.en : opt.romaji}
@@ -143,7 +145,7 @@ const QuizOverlay: React.FC<QuizOverlayProps> = ({ type, pool, onClose, onMistak
             </div>
 
             {feedback && (
-              <div className={`p-5 rounded-2xl text-center font-black uppercase tracking-widest animate-pulse ${feedback.isCorrect ? 'text-emerald-500 bg-emerald-500/10' : 'text-rose-500 bg-rose-500/10'}`}>
+              <div className={`p-8 rounded-[2.5rem] text-center font-black uppercase tracking-[0.3em] animate-bounce text-sm shadow-xl ${feedback.isCorrect ? 'text-emerald-500 bg-emerald-600/10 border border-emerald-500/20' : 'text-rose-500 bg-rose-600/10 border border-rose-500/20'}`}>
                 {feedback.msg}
               </div>
             )}

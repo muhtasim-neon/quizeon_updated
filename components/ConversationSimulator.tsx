@@ -2,11 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import { generateConversation } from '../services/geminiService';
 
+// Added onXP to ConversationSimulatorProps to fix TypeScript error in App.tsx
 interface ConversationSimulatorProps {
   onClose: () => void;
+  onXP: (x: number) => void;
 }
 
-const ConversationSimulator: React.FC<ConversationSimulatorProps> = ({ onClose }) => {
+const ConversationSimulator: React.FC<ConversationSimulatorProps> = ({ onClose, onXP }) => {
   const [scenario, setScenario] = useState<string | null>(null);
   const [conversation, setConversation] = useState<any>(null);
   const [loading, setLoading] = useState(false);
@@ -40,6 +42,7 @@ const ConversationSimulator: React.FC<ConversationSimulatorProps> = ({ onClose }
     } else {
       setHistory(prev => [...prev, userTurn]);
       setCurrentTurn(prev => prev + 1);
+      onXP(500); // commit points when scenario is finished
     }
   };
 

@@ -2,11 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import { VOCAB_DATA } from '../constants';
 
+// Added onXP to AudioMemoryMatchProps to fix TypeScript error in App.tsx
 interface AudioMemoryMatchProps {
   onClose: () => void;
+  onXP: (x: number) => void;
 }
 
-const AudioMemoryMatch: React.FC<AudioMemoryMatchProps> = ({ onClose }) => {
+const AudioMemoryMatch: React.FC<AudioMemoryMatchProps> = ({ onClose, onXP }) => {
   const [cards, setCards] = useState<any[]>([]);
   const [flipped, setFlipped] = useState<number[]>([]);
   const [matched, setMatched] = useState<number[]>([]);
@@ -48,6 +50,7 @@ const AudioMemoryMatch: React.FC<AudioMemoryMatchProps> = ({ onClose }) => {
         setMatched(prev => [...prev, first, second]);
         setFlipped([]);
         setScore(s => s + 100);
+        onXP(100); // commit points
         new Audio('https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3').play().catch(()=>{});
       } else {
         setTimeout(() => setFlipped([]), 1200);
